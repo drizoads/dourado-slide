@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apresentação Dourado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a student pitch, confident and calm, in the product's own brand
+   IDEA the Dourado app itself: forest-green sidebar world, ivory cards, gold line art
+   PICTURE per slide: gold isometric building, live architecture flow, ER cards, collision of two bookings, app screenshots in a browser frame
+   COLOUR forest #102B28/#173B36 ground, ivory #F4F3EE cards, gold #F1C878 accent, green #2f7a62, red #e5484d for the 409
+   TYPE Georgia (brand banner serif) for titles + Geist for text, Geist Mono for code
+   LAYOUT one slide per screen, sideways snap deck; title top-left, picture beside or below; speaker lines in a card at the foot; phone stacks */
+:root{color-scheme:dark;--bg:#102B28;--bg2:#173B36;--card:#F4F3EE;--cink:#20342E;--ink:#F4F3EE;--mute:#b9c9c2;--gold:#F1C878;--green:#2f7a62;--red:#e5484d;--line:rgba(241,200,120,.28)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(120% 90% at 85% 10%,#1d4a42 0%,var(--bg) 55%,#0b201d 100%);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow:hidden}
+.top{position:fixed;inset:0 0 auto 0;height:60px;display:flex;align-items:center;gap:14px;padding:0 max(3vw,16px);z-index:5;background:linear-gradient(#0b201dcc,#0b201d00)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.brand b{color:var(--gold)}
+.sp{flex:1}
+.btn{font:inherit;font-size:14px;color:var(--ink);background:#ffffff14;border:1px solid #ffffff26;border-radius:10px;min-height:40px;padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.btn:hover{background:#ffffff24}.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn.on{background:var(--gold);color:#20342E;border-color:var(--gold)}
+.deck{height:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;overflow-y:auto;padding:72px max(5vw,16px) 80px;display:grid;grid-template-rows:auto 1fr auto;gap:18px}
+.head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.part{font-size:14px;color:var(--gold);font-weight:600;display:flex;gap:10px;align-items:center}
+.part i{font-style:normal;color:var(--mute);font-weight:500}
+h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:4px 0 0;text-wrap:balance}
+h1{font-size:clamp(44px,7vw,92px)}
+h2{font-size:clamp(30px,4vw,50px)}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:60ch;margin:8px 0 0}
+.body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(18px,3vw,44px);align-items:center}
+.body.one{grid-template-columns:minmax(0,1fr)}
+.falas{align-content:start;align-self:end;background:#0b201dcc;border:1px solid var(--line);border-radius:14px;padding:12px 16px;display:grid;gap:8px}
+.falas p{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;font-size:15.5px}
+.who{font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap;margin-top:2px}
+.who.A{background:var(--gold);color:#20342E}.who.B{background:#8fd3b6;color:#0f2a24}
+.falas .t{font-size:13px;color:var(--mute);display:flex;justify-content:space-between}
+body.nofalas .falas{display:none}
+.card{background:var(--card);color:var(--cink);border-radius:16px;padding:18px 20px;box-shadow:0 1px 0 #fff inset,0 10px 30px #0004}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;font-size:15px;color:#46584f}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:14px}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;font-size:16.5px}
+.steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#ffffff14;border:1px solid var(--line);color:var(--gold);font-weight:700}
+.steps b{color:var(--gold);font-weight:600}
+code,.code{font-family:'Geist Mono',monospace;font-size:.92em}
+.code{display:block;background:#0b201d;border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:#e9f1ec;white-space:pre;overflow-x:auto;font-size:14px;line-height:1.6}
+.code .k{color:var(--gold)}.code .c{color:#7fa596}
+.shot{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 24px 60px #0007,0 0 0 1px #ffffff22}
+.shot .bar{height:30px;background:#e8e6df;display:flex;align-items:center;gap:6px;padding:0 12px}
+.shot .bar i{width:10px;height:10px;border-radius:50%;background:#cfccc2}
+.shot .bar span{margin-left:10px;font:12px 'Geist Mono',monospace;color:#5d6b64;background:#fff;border-radius:6px;padding:2px 10px}
+.shot img{display:block;width:100%;height:auto}
+.cover{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.names{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.names label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.names input{font:inherit;font-size:16px;color:var(--ink);background:#ffffff10;border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:13em}
+.names input:focus{outline:2px solid var(--gold)}
+.big{font-size:clamp(17px,1.5vw,19px)}
+.role{border-left:3px solid var(--gold);padding:4px 0 4px 14px;margin-top:12px}
+.role [contenteditable]{outline:none;border-bottom:1px dashed #ffffff40}
+.role [contenteditable]:focus{border-bottom-color:var(--gold)}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:12px}
+.tm{background:var(--card);color:var(--cink);border-radius:14px;padding:14px 16px;display:grid;gap:3px;align-content:start;box-shadow:0 10px 30px #0004}
+.tm .ar{font-size:13px;font-weight:700;color:#235B4B;background:#e3efe9;border-radius:999px;padding:2px 10px;justify-self:start;margin-bottom:6px}
+.tm b{font-size:19px;line-height:1.3}
+.tm p{margin:8px 0 6px;font-size:14px;color:#46584f;line-height:1.45}
+.tm code{font-size:12.5px;color:#235B4B;overflow-wrap:anywhere}
+.on .tm:nth-child(2){animation-delay:.1s}.on .tm:nth-child(3){animation-delay:.2s}.on .tm:nth-child(4){animation-delay:.3s}.on .tm:nth-child(5){animation-delay:.4s}
+@media(min-width:1100px){.team{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.shot img{max-height:calc(100svh - 410px);object-fit:cover;object-position:top}
+@media(max-height:820px){.falas p{font-size:14.5px}.slide{gap:12px}}
+.tp{display:flex;flex-wrap:wrap;gap:6px 8px}
+.tp i{font-style:normal;font-size:15.5px;background:#ffffff10;border:1px solid var(--line);border-radius:8px;padding:2px 10px;white-space:nowrap}
+.falas p{align-items:center}
+.faz{font-size:clamp(18px,1.7vw,22px);margin:0 0 18px;color:var(--ink)}
+.part .who{font-size:12px;padding:1px 8px}
+.eye{width:44px;padding:0;justify-content:center}
+.eye .cl{display:none}body.nofalas .eye .op{display:none}body.nofalas .eye .cl{display:block}
+body.nofalas .pres{display:none}
+.body.demo{grid-template-columns:minmax(0,.8fr) minmax(0,2fr)}
+.shot video{display:block;width:100%;height:auto}
+.body.demo .shot{width:min(100%,calc((100svh - 400px) * 1.7778));justify-self:end}
+.bye{display:grid;justify-items:center;gap:6px}
+.fig.bye-art{width:min(200px,40vw);margin-bottom:6px}
+.ask{font-family:Georgia,serif;font-size:clamp(24px,3vw,36px);color:var(--gold);margin:0}
+.crew{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px;max-width:760px}
+.crew span{border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:15px;background:#ffffff0c}
+.on .crew span{animation:rise .6s both}
+@media(max-width:860px){.rel svg{display:none}.rel{padding:10px 0;font-size:16px}.rel::before{content:"↓ ";}.body.demo{grid-template-columns:minmax(0,1fr)}.body.demo .shot{width:100%}}
+.feats{display:grid;gap:14px;margin-top:28px;max-width:34em}
+.ft{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:center}
+.ft svg{width:48px;height:48px;padding:11px;border-radius:14px;background:#ffffff0d;border:1px solid var(--line)}
+.ft b{display:block;font-size:18px;font-weight:600}
+.ft span{color:var(--mute);font-size:15.5px}
+.term{margin:26px auto 0;max-width:600px;text-align:left;border-radius:14px;overflow:hidden;background:#0b201d;border:1px solid var(--line);box-shadow:0 24px 60px #0006}
+.term .bar{height:30px;background:#ffffff10;display:flex;align-items:center;gap:6px;padding:0 12px}
+.term .bar i{width:10px;height:10px;border-radius:50%;background:#ffffff30}
+.term .bar span{margin-left:8px;font-size:12.5px;color:var(--mute)}
+.term pre{margin:0;padding:16px 18px;font:15px/1.8 'Geist Mono',monospace;color:#e9f1ec;white-space:pre-wrap;overflow-wrap:anywhere}
+.term .c{color:var(--gold)}.term .api{color:#e7a6f0}.term .web{color:#7fd6e8}
+.hint{font-size:13px;color:var(--mute)}
+.req{display:grid;gap:10px}
+.req div{display:flex;gap:12px;align-items:center;background:#ffffff0d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:17px}
+.req svg{flex:none}
+.fig{position:relative;width:100%}
+.fig svg{width:100%;height:auto;display:block}
+.er{display:grid;grid-template-columns:minmax(0,1fr) 90px minmax(0,1.3fr);align-items:center}
+.tb{background:var(--card);color:var(--cink);border-radius:14px;overflow:hidden;box-shadow:0 10px 30px #0004}
+.tb h4{margin:0;background:#235B4B;color:#fff;padding:10px 14px;font-size:16px;display:flex;justify-content:space-between}
+.tb h4 small{color:var(--gold);font-weight:500}
+.tb ul{list-style:none;margin:0;padding:8px 14px 12px;font:14px/1.9 'Geist Mono',monospace}
+.tb li span{color:#7a8a83}
+.tb li em{font-style:normal;font-size:11.5px;background:#f1c87855;border-radius:4px;padding:1px 5px;margin-left:4px;color:#5a4316}
+.rel{text-align:center;color:var(--gold);font-weight:700;font-size:14px}
+.rel svg{width:100%;height:40px}
+.clash{display:grid;gap:12px}
+.rq{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);color:var(--cink);border-radius:14px;padding:14px 16px}
+.rq b{font-size:17px}.rq small{display:block;color:#5d6b64;font-size:14px}
+.st{font:600 14px 'Geist Mono',monospace;border-radius:8px;padding:6px 10px;white-space:nowrap}
+.st.ok{background:#d7f0e4;color:#1d6b4f}.st.no{background:#fde2e2;color:#b4232a}
+.msg{font-size:14.5px;background:#fde2e2;color:#9f1d24;border-radius:10px;padding:10px 12px}
+.center{place-content:center;text-align:center;justify-items:center}
+.nav{position:fixed;inset:auto 0 0 0;height:64px;display:flex;align-items:center;gap:12px;padding:0 max(3vw,16px);z-index:5;background:linear-gradient(#0b201d00,#0b201dee)}
+.dots{flex:1;display:flex;gap:2px;justify-content:center;flex-wrap:wrap}
+.dots button{width:26px;height:26px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.dots button::after{content:"";width:9px;height:9px;border-radius:50%;background:#ffffff40;transition:.3s}
+.dots button.demo::after{border-radius:2px}
+.dots button[aria-current=true]::after{background:var(--gold);transform:scale(1.4)}
+#count{font-size:13px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.draw path,.draw line,.draw polyline{stroke-dasharray:900;stroke-dashoffset:0}
+.on .draw path,.on .draw line,.on .draw polyline{animation:draw 2.4s ease both}
+.on .rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.on .rise:nth-child(2){animation-delay:.12s}.on .rise:nth-child(3){animation-delay:.24s}.on .rise:nth-child(4){animation-delay:.36s}.on .rise:nth-child(5){animation-delay:.48s}
+.on .pop{animation:pop .6s cubic-bezier(.2,.9,.3,1.3) both}
+.on .d1{animation-delay:.5s}.on .d2{animation-delay:1.3s}.on .d3{animation-delay:2s}.on .d4{animation-delay:2.6s}
+.on .shake{animation:pop .5s both 1.3s,shake .45s 1.9s}
+.tok{opacity:0}.on .tok{opacity:1}
+@keyframes draw{from{stroke-dashoffset:900}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+@keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
+@media(prefers-reduced-motion:reduce){.on .rise,.on .pop,.on .shake,.on .draw path,.on .draw line,.on .draw polyline{animation:none}.tok{display:none}.deck{scroll-behavior:auto}}
+@media(max-width:860px){.body,.cover{grid-template-columns:minmax(0,1fr)}.er{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.top .lbl{display:none}.slide{padding:70px 16px 80px}.dots button{width:16px}#count{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="17" fill="#173b36" stroke="#f1c87855"/><path d="M16 14h14c14 0 23 8 23 19S44 51 30 51H16V14Zm9 8v21h5c9 0 14-4 14-10s-5-11-14-11h-5Z" fill="#f1c878"/><path d="M12 49 35 12" stroke="#173b36" stroke-width="5"/><path d="m13 47 12-19" stroke="#fff4d7" stroke-width="3" stroke-linecap="round"/></svg><span>Dourado<b>.</b></span></div>
+  <div class="sp"></div>
+  <button class="btn eye" id="tf" aria-label="Ocultar falas" title="Ocultar falas (F)"><svg class="op" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="cl" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 3.9M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button>
+</header>
+
+<main class="deck" id="deck">
+
+<section class="slide" data-sec="Slides" aria-label="Capa">
+  <div class="head"><div class="part">Programação Web · N2</div></div>
+  <div class="body cover">
+    <div>
+      <h1 class="rise">Dourado<span style="color:var(--gold)">.</span></h1>
+      <p class="lead rise">Gestão de salas de estudo para a faculdade: cada espaço reservado na hora certa, para a pessoa certa.</p>
+      <div class="feats">
+        <div class="ft rise"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F1C878" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="m9 15 2 2 4-4"/></svg><div><b>Reserve em segundos</b><span>Escolha a sala, a data e o horário de uma hora.</span></div></div>
+        <div class="ft rise"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F1C878" stroke-width="1.8" stroke-linecap="round"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><div><b>Nenhum horário em dobro</b><span>A mesma sala nunca tem duas reservas ao mesmo tempo.</span></div></div>
+        <div class="ft rise"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F1C878" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><div><b>Tudo à vista</b><span>Agenda com filtros, painel de indicadores e relatórios.</span></div></div>
+      </div>
+    </div>
+    <div class="fig draw" aria-hidden="true">
+      <svg viewBox="0 0 340 260" fill="none"><g stroke="#e8bf78" stroke-width="1.3" stroke-linecap="round"><path d="M80 200V53l99-31 99 31v147l-99 29Z"/><path d="M80 53l99 31 99-31M179 84v145"/><path d="M102 193V81l55 17v111M201 209V98l55-17v112"/><path d="M43 186l137 42 137-42M43 160l37-12m198 0 39 12"/><path d="M102 130l55 17m44 0 55-17"/></g><circle cx="179" cy="125" r="104" stroke="#e8bf78" stroke-dasharray="3 9" opacity=".45"/><circle cx="179" cy="84" r="5" fill="#f6d79b"/><circle cx="278" cy="53" r="4" fill="#f6d79b"/></svg>
+    </div>
+  </div>
+  <div class="falas"><div class="t"><span>Fala</span><span>~20 s</span></div><p><span class="who A">A</span><span>Bom dia, professor e turma! Eu sou o Adriano, este é o Victor, e vamos apresentar o Dourado, o sistema de reserva de salas de estudo do nosso grupo.</span></p></div>
+</section>
+
+<section class="slide" data-sec="Slides" aria-label="Equipe">
+  <div class="head"><div><div class="part">Parte 1 · Slides <i>equipe e papéis</i></div><h2>10 pessoas, 5 duplas, uma frente cada</h2></div></div>
+  <div class="body one">
+    <div class="team">
+      <div class="tm rise"><span class="ar">Back-end e API</span><b>Adriano e Victor</b><p>Servidor Bun, rotas REST, validações dos dados e respostas 400, 404 e 409.</p><code>apps/api/src/index.ts</code></div>
+      <div class="tm rise"><span class="ar">Banco de dados</span><b>Gustavo e Pedro</b><p>Modelagem no SQLite, chaves estrangeiras, índice único parcial e salas iniciais.</p><code>apps/api/src/db.ts</code></div>
+      <div class="tm rise"><span class="ar">Front-end</span><b>Luna e Gabrielly</b><p>Telas em React: Agenda, Salas, Visão geral e Relatórios, filtros e mensagens.</p><code>apps/web/src/pages</code></div>
+      <div class="tm rise"><span class="ar">Testes e qualidade</span><b>Kauenny e Laura</b><p>Roteiro de testes, script com 31 verificações automáticas e capturas de evidência.</p><code>scripts/testar-api.ts</code></div>
+      <div class="tm rise"><span class="ar">Design e documentação</span><b>Liynaa e Zahara</b><p>Identidade verde e dourada, logo, README, manual, arquitetura e OpenAPI com Scalar.</p><code>docs/ · index.css · openapi.ts</code></div>
+    </div>
+  </div>
+  <div class="falas"><div class="t"><span>Fala</span><span>~30 s</span></div><p><span class="who A">A</span><span>Nosso grupo tem dez pessoas e a gente se dividiu em cinco duplas. Eu e o Victor ficamos com o back-end. O Gustavo e o Pedro fizeram o banco de dados. A Luna e a Gabrielly fizeram as telas. A Kauenny e a Laura cuidaram dos testes, e a Liynaa e a Zahara fizeram o design e a documentação.</span></p></div>
+</section>
+
+<section class="slide" data-sec="Slides" aria-label="Problema e solução">
+  <div class="head"><div><div class="part">Parte 1 · Slides <i>o problema</i></div><h2>Salas organizadas, nenhum horário em dobro</h2></div></div>
+  <div class="body">
+    <p class="lead big rise" style="color:var(--ink)">O Dourado é um sistema para reservar salas de estudo. Você escolhe a sala, o dia e o horário, e a reserva fica registrada. Se a sala já estiver ocupada naquele horário, o sistema não deixa reservar.</p>
+    <div class="req">
+      <div class="rise"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#2f7a62"/><path d="m7 12 3.5 3.5L17 9" stroke="#fff" stroke-width="2.4" fill="none"/></svg>Cadastrar reserva: sala, responsável, data e hora</div>
+      <div class="rise"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#2f7a62"/><path d="m7 12 3.5 3.5L17 9" stroke="#fff" stroke-width="2.4" fill="none"/></svg>Consultar a agenda por sala, data e status</div>
+      <div class="rise"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#2f7a62"/><path d="m7 12 3.5 3.5L17 9" stroke="#fff" stroke-width="2.4" fill="none"/></svg>Cancelar sem apagar o histórico</div>
+      <div class="rise"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#2f7a62"/><path d="m7 12 3.5 3.5L17 9" stroke="#fff" stroke-width="2.4" fill="none"/></svg>Impedir reserva duplicada (mesma sala, data e hora)</div>
+      <div class="rise" style="color:var(--mute)"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="#F1C878" stroke-width="2"/><path d="M12 7v10M7 12h10" stroke="#F1C878" stroke-width="2"/></svg>Extras: cadastro de salas, painel, relatórios e documentação da API</div>
+    </div>
+  </div>
+  <div class="falas"><div class="t"><span>Fala</span><span>~25 s</span></div><p><span class="who A">A</span><span>A ideia é simples: a faculdade tem salas de estudo e precisa saber quem vai usar cada uma e quando. No Dourado dá para reservar uma sala por uma hora, consultar a agenda, cancelar uma reserva e, o mais importante, o sistema não deixa reservar a mesma sala duas vezes no mesmo horário.</span></p></div>
+</section>
+
+<section class="slide" data-sec="Slides" aria-label="Arquitetura">
+  <div class="head"><div><div class="part">Parte 1 · Slides <i>arquitetura</i></div><h2>Cliente e servidor falando JSON</h2></div></div>
+  <div class="body one">
+    <div class="fig pop">
+      <svg viewBox="0 0 960 330" role="img" aria-label="Navegador com React chama a API em Bun, que consulta o SQLite">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F1C878"/></marker></defs>
+        <g font-family="Geist,sans-serif" text-anchor="middle">
+          <rect x="10" y="40" width="250" height="150" rx="16" fill="#F4F3EE"/>
+          <text x="135" y="82" font-size="22" font-weight="700" fill="#20342E">Navegador</text>
+          <text x="135" y="112" font-size="16" fill="#46584f">React + TypeScript</text>
+          <text x="135" y="136" font-size="16" fill="#46584f">Vite · porta 5173</text>
+          <text x="135" y="166" font-size="14" fill="#235B4B" font-family="Geist Mono,monospace">pages/*.tsx · lib/api.ts</text>
+          <rect x="355" y="40" width="250" height="150" rx="16" fill="#F4F3EE"/>
+          <text x="480" y="82" font-size="22" font-weight="700" fill="#20342E">API em Bun</text>
+          <text x="480" y="112" font-size="16" fill="#46584f">rotas + validações</text>
+          <text x="480" y="136" font-size="16" fill="#46584f">porta 3000</text>
+          <text x="480" y="166" font-size="14" fill="#235B4B" font-family="Geist Mono,monospace">api/src/index.ts</text>
+          <rect x="700" y="40" width="250" height="150" rx="16" fill="#235B4B"/>
+          <text x="825" y="82" font-size="22" font-weight="700" fill="#fff">SQLite</text>
+          <text x="825" y="112" font-size="16" fill="#d6e6df">tabelas salas e reservas</text>
+          <text x="825" y="136" font-size="16" fill="#d6e6df">arquivo local</text>
+          <text x="825" y="166" font-size="14" fill="#F1C878" font-family="Geist Mono,monospace">reservas.sqlite</text>
+          <g stroke="#F1C878" stroke-width="2" fill="none"><path d="M262 100H350" marker-end="url(#ar)"/><path d="M350 140H262" marker-end="url(#ar)"/><path d="M607 100H695" marker-end="url(#ar)"/><path d="M695 140H607" marker-end="url(#ar)"/></g>
+          <text x="306" y="88" font-size="13" fill="#F1C878">fetch</text>
+          <text x="306" y="160" font-size="13" fill="#b9c9c2">JSON</text>
+          <text x="651" y="88" font-size="13" fill="#F1C878">SQL ?</text>
+          <text x="651" y="160" font-size="13" fill="#b9c9c2">linhas</text>
+          <rect x="230" y="250" width="500" height="58" rx="14" fill="none" stroke="#F1C878" stroke-dasharray="6 6"/>
+          <text x="480" y="276" font-size="17" font-weight="600" fill="#F4F3EE">Tipos compartilhados</text>
+          <text x="480" y="297" font-size="14" fill="#b9c9c2" font-family="Geist Mono,monospace">packages/tipos/index.ts</text>
+          <g stroke="#F1C87888" stroke-dasharray="4 5" fill="none"><path d="M135 192V279H228"/><path d="M480 192V248"/></g>
+          <circle class="tok" r="7" fill="#F1C878"><animateMotion dur="3.2s" repeatCount="indefinite" path="M262 100H695M695 140H262"/></circle>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="falas"><div class="t"><span>Fala</span><span>~40 s</span></div><p><span class="who B">B</span><span>A arquitetura é cliente-servidor. O front é React com TypeScript, rodando no Vite na porta 5173. Ele chama a API com fetch e recebe JSON. O Vite repassa tudo que começa com /api para a API em Bun, na porta 3000, que valida os dados e conversa com o SQLite. Os tipos ficam num pacote usado pelos dois lados.</span></p></div>
+</section>
+
+<section class="slide" data-sec="Slides" aria-label="Modelo de dados">
+  <div class="head"><div><div class="part">Parte 1 · Slides <i>banco de dados</i></div><h2>Uma sala, muitas reservas</h2></div></div>
+  <div class="body one">
+    <div class="er">
+      <div class="tb rise"><h4>salas <small>3 iniciais</small></h4><ul><li>id <span>INTEGER</span> <em>PK</em></li><li>nome <span>TEXT</span> <em>UNIQUE</em></li><li>capacidade <span>INTEGER &gt; 0</span></li></ul></div>
+      <div class="rel pop d1"><svg viewBox="0 0 90 40" aria-hidden="true"><line x1="4" y1="20" x2="86" y2="20" stroke="#F1C878" stroke-width="2"/><line x1="12" y1="10" x2="12" y2="30" stroke="#F1C878" stroke-width="2"/><path d="M86 8 72 20l14 12" stroke="#F1C878" stroke-width="2" fill="none"/></svg>1 : N</div>
+      <div class="tb rise"><h4>reservas <small>status ativa | cancelada</small></h4><ul><li>id <span>INTEGER</span> <em>PK</em></li><li>sala_id <span>INTEGER</span> <em>FK · CASCADE</em></li><li>nome_responsavel <span>TEXT</span></li><li>data <span>TEXT AAAA-MM-DD</span></li><li>hora_inicio <span>INTEGER 0–23</span></li><li>status <span>TEXT</span> · criado_em <span>TEXT</span></li></ul></div>
+    </div>
+  </div>
+  <div class="falas"><div class="t"><span>Fala</span><span>~30 s</span></div><p><span class="who A">A</span><span>São duas tabelas. Uma sala tem várias reservas. A reserva guarda a sala, o responsável, a data, a hora de início e o status. Não tem hora de fim: a duração de uma hora é implícita. Se uma sala é excluída, as reservas dela vão junto, pelo ON DELETE CASCADE.</span></p></div>
+</section>
+
+<section class="slide" data-sec="Slides" aria-label="Regra principal">
+  <div class="head"><div><div class="part">Parte 1 · Slides <i>regra de negócio</i></div><h2>Quem barra a duplicidade é o banco</h2></div></div>
+  <div class="body">
+    <div class="code rise"><span class="k">CREATE UNIQUE INDEX</span> idx_reserva_unica_ativa
+<span class="k">ON</span> reservas (sala_id, data, hora_inicio)
+<span class="k">WHERE</span> status = 'ativa';
+
+<span class="c">-- só reservas ativas entram no índice:
+-- cancelar libera o horário e mantém o histórico</span></div>
+    <div class="clash">
+      <div class="rq pop d1"><div><b>Sala 1 · 10/12 · 14:00</b><small>primeira reserva</small></div><span class="st ok">201 Criada</span></div>
+      <div class="rq shake"><div><b>Sala 1 · 10/12 · 14:00</b><small>mesma sala, data e hora</small></div><span class="st no">409 Conflito</span></div>
+      <div class="msg pop d3">Esta sala já está reservada nessa data e horário.</div>
+      <div class="rq pop d4"><div><b>Sala 2 · 10/12 · 14:00</b><small>outra sala no mesmo horário</small></div><span class="st ok">201 Criada</span></div>
+    </div>
+  </div>
+  <div class="falas"><div class="t"><span>Fala · fim dos slides, perto de 3:00</span><span>~35 s</span></div><p><span class="who B">B</span><span>A regra principal fica no próprio banco: um índice único em sala, data e hora, só para reservas ativas. Se chegar uma segunda reserva igual, o INSERT falha, a API pega esse erro e devolve 409 com a mensagem. Salas diferentes podem ser usadas ao mesmo tempo, e cancelar só muda o status, então o horário fica livre de novo.</span></p></div>
+</section>
+
+<section class="slide" data-sec="Demo" aria-label="Início da demo">
+  <div class="body one center">
+    <div class="intro">
+      <div class="part rise" style="justify-content:center">Parte 2 · Demonstração</div>
+      <h1 class="rise">Agora, funcionando</h1>
+      <p class="lead rise" style="margin-inline:auto">Cada tela a seguir foi gravada com o sistema rodando de verdade, iniciado com um único comando.</p>
+      <div class="term pop d1"><div class="bar"><i></i><i></i><i></i><span>terminal · pasta Dourado</span></div>
+<pre><span class="c">$</span> bun install
+<span class="c">$</span> bun run dev
+<span class="api">[API]</span> API rodando em http://localhost:3000
+<span class="web">[WEB]</span> VITE ready · http://localhost:5173</pre></div>
+    </div>
+  </div>
+  <div class="falas"><div class="t"><span>Fala</span><span>~10 s</span></div><p><span class="who A">A</span><span>Para rodar, basta um comando: bun run dev, que sobe a API e as telas juntas. Agora vamos mostrar o sistema funcionando, tela por tela.</span></p></div>
+</section>
+
+<section class="slide" data-sec="Demo" aria-label="Demo: Visão geral" data-demo="0"></section>
+<section class="slide" data-sec="Demo" aria-label="Demo: Agenda: cadastro" data-demo="1"></section>
+<section class="slide" data-sec="Demo" aria-label="Demo: Agenda: consulta" data-demo="2"></section>
+<section class="slide" data-sec="Demo" aria-label="Demo: Salas" data-demo="3"></section>
+<section class="slide" data-sec="Demo" aria-label="Demo: Relatórios" data-demo="4"></section>
+<section class="slide" data-sec="Demo" aria-label="Demo: Documentação da API" data-demo="5"></section>
+<section class="slide" data-sec="Demo" aria-label="Encerramento">
+  <div class="body one center">
+    <div class="bye">
+      <div class="fig draw bye-art" aria-hidden="true"><svg viewBox="0 0 340 260" fill="none"><g stroke="#e8bf78" stroke-width="1.3" stroke-linecap="round"><path d="M80 200V53l99-31 99 31v147l-99 29Z"/><path d="M80 53l99 31 99-31M179 84v145"/><path d="M102 193V81l55 17v111M201 209V98l55-17v112"/><path d="M43 186l137 42 137-42"/></g><circle cx="179" cy="84" r="5" fill="#f6d79b"/><circle cx="278" cy="53" r="4" fill="#f6d79b"/></svg></div>
+      <h1 class="rise">Obrigado<span style="color:var(--gold)">.</span></h1>
+      <p class="ask rise">Perguntas?</p>
+      <div class="crew rise"><span>Adriano</span><span>Victor</span><span>Gustavo</span><span>Pedro</span><span>Luna</span><span>Gabrielly</span><span>Kauenny</span><span>Laura</span><span>Liynaa</span><span>Zahara</span></div>
+    </div>
+  </div>
+  <div class="falas"><div class="t"><span>Fala · total abaixo de 8:00</span><span>~10 s</span></div><p><span class="who B">B</span><span>É isso! Obrigado pela atenção. Estamos prontos para as perguntas.</span></p></div>
+</section>
+
+</main>
+
+<nav class="nav" aria-label="Navegação dos slides">
+  <button class="btn" id="prev" aria-label="Slide anterior">←</button>
+  <div class="dots" id="dots"></div>
+  <span id="count">1 / 14</span>
+  <button class="btn" id="next" aria-label="Próximo slide">→</button>
+</nav>
+
+<script>
+{
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DEMO = [
+  {w:'A', t:'Visão geral', vid:'visao-geral', url:'localhost:5173 · Visão geral', time:'~40 s',
+   faz:'Mostra um resumo do uso das salas assim que o sistema abre.',
+   fala:'Essa é a primeira tela, a visão geral. Ela mostra um resumo: quantas salas existem, quantos lugares, quantas reservas estão ativas e quantas são para hoje. Embaixo tem a taxa de confirmação, as próximas datas com reserva e as salas mais usadas. O botão Nova reserva leva direto para a agenda.'},
+  {w:'B', t:'Agenda: cadastrar', vid:'agenda-cadastro', url:'localhost:5173 · Agenda', time:'~60 s',
+   faz:'Cria reservas e não deixa repetir sala, data e horário.',
+   fala:'Na agenda a gente cadastra a reserva: escolho a sala, o nome, a data e o horário, e clico em Reservar sala. Se eu tentar reservar a mesma sala no mesmo horário, aparece o erro em vermelho: o banco recusa e a API devolve 409. Já a Sala 2 no mesmo horário funciona, porque é outra sala.'},
+  {w:'B', t:'Agenda: consultar e cancelar', vid:'agenda-consulta', url:'localhost:5173 · Agenda', time:'~60 s',
+   faz:'Filtra a agenda e cancela reservas sem apagar o histórico.',
+   fala:'Aqui embaixo dá para filtrar a agenda por sala, por data e por status; cada filtro muda o WHERE da consulta na API. Quando eu cancelo uma reserva ela não é apagada: o status muda para cancelada e fica no histórico. Como o índice único só vale para reservas ativas, o horário fica livre e dá para reservar de novo.'},
+  {w:'A', t:'Salas', vid:'salas', url:'localhost:5173 · Salas', time:'~50 s',
+   faz:'Cadastra, edita, busca e exclui as salas de estudo.',
+   fala:'Nesta tela cadastramos as salas, com nome e capacidade. Se eu tento cadastrar uma sala com um nome que já existe, o sistema avisa. Também dá para editar, buscar pelo nome e excluir. Antes de excluir aparece uma confirmação, porque as reservas daquela sala também são apagadas.'},
+  {w:'A', t:'Relatórios', vid:'relatorios', url:'localhost:5173 · Relatórios', time:'~40 s',
+   faz:'Mostra a ocupação de cada sala e o histórico completo.',
+   fala:'Nos relatórios a gente vê quantas reservas ativas e canceladas cada sala teve, e o histórico completo. Dá para filtrar pelo nome de quem reservou e pelo status.'},
+  {w:'B', t:'Documentação da API', vid:'docs', url:'localhost:3000/docs', time:'~30 s', note:'Abra em localhost:3000/docs: pela porta 5173 o teste da rota falha',
+   faz:'Lista todas as rotas da API e permite testar cada uma.',
+   fala:'Por último, a documentação da API, feita com OpenAPI e Scalar. Ela lista todas as rotas e dá para testar por aqui: Listar salas, Test Request, Send, e a API responde com as salas em JSON. Também temos um script com 31 testes automáticos da API.'}
+];
+const who = w => `<span class="who ${w}">${w}</span>`;
+document.querySelectorAll('[data-demo]').forEach(sec => {
+  const d = DEMO[+sec.dataset.demo];
+  sec.innerHTML = `<div class="head"><div><div class="part">Parte 2 · Demo <i>mostra: <span class="who ${d.w}">${d.w}</span></i></div><h2>${esc(d.t)}</h2></div></div>
+  <div class="body demo"><p class="faz rise">${esc(d.faz)}</p>
+  <div class="shot pop"><div class="bar"><i></i><i></i><i></i><span>${esc(d.url)}</span></div><video src="vid/${d.vid}.mp4" muted loop playsinline preload="metadata" width="1280" height="720"></video></div></div>
+  <div class="falas"><div class="t"><span>${esc(d.note || 'Fala')}</span><span>${d.time}</span></div><p>${who(d.w)}<span>${esc(d.fala)}</span></p></div>`;
+});
+
+const deck = document.getElementById('deck');
+const slides = [...deck.querySelectorAll('.slide')];
+const dots = document.getElementById('dots');
+const count = document.getElementById('count');
+dots.innerHTML = slides.map((s, i) => `<button class="${s.dataset.sec === 'Demo' ? 'demo' : ''}" aria-label="Ir para ${esc(s.getAttribute('aria-label'))}"></button>`).join('');
+const dotBtns = [...dots.children];
+let cur = 0;
+const go = i => { i = Math.max(0, Math.min(slides.length - 1, i)); slides[i].scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', inline: 'start', block: 'nearest'}); };
+const setCur = i => {
+  cur = i;
+  slides.forEach((s, k) => s.classList.toggle('on', k === i));
+  dotBtns.forEach((b, k) => b.setAttribute('aria-current', k === i));
+  count.textContent = `${i + 1} / ${slides.length}`;
+  slides.forEach((sl, k) => sl.querySelectorAll('video').forEach(v => { if (k === i) { v.currentTime = 0; v.play().catch(() => {}); } else v.pause(); }));
+  try { history.replaceState(null, '', '#s' + (i + 1)); } catch (e) {}
+};
+dotBtns.forEach((b, i) => b.addEventListener('click', () => go(i)));
+document.getElementById('prev').addEventListener('click', () => go(cur - 1));
+document.getElementById('next').addEventListener('click', () => go(cur + 1));
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setCur(slides.indexOf(e.target)); }), {root: deck, threshold: .6});
+slides.forEach(s => io.observe(s));
+setCur(0);
+const h = /^#s(\d+)$/.exec(location.hash);
+if (h) requestAnimationFrame(() => { slides[+h[1] - 1]?.scrollIntoView({inline: 'start', block: 'nearest'}); });
+
+const tf = document.getElementById('tf');
+const toggleFalas = () => { const off = document.body.classList.toggle('nofalas'); tf.setAttribute('aria-label', off ? 'Mostrar falas' : 'Ocultar falas'); tf.title = (off ? 'Mostrar falas' : 'Ocultar falas') + ' (F)'; };
+tf.addEventListener('click', toggleFalas);
+
+
+document.querySelectorAll('.who.A').forEach(el => el.textContent = 'Adriano');
+document.querySelectorAll('.who.B').forEach(el => el.textContent = 'Victor');
+
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input')) return;
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+  else if (e.key === 'Home') go(0);
+  else if (e.key === 'End') go(slides.length - 1);
+  else if (e.key.toLowerCase() === 'f') toggleFalas();
+});
+}
+</script>
+</body>
+</html>
