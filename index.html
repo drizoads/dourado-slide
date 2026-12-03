@@ -88,7 +88,7 @@ code,.code{font-family:'Geist Mono',monospace;font-size:.92em}
 body.nofalas .pres{display:none}
 .body.demo{grid-template-columns:minmax(0,.8fr) minmax(0,2fr)}
 .shot video{display:block;width:100%;height:auto}
-.body.demo .shot{width:min(100%,calc((100svh - 400px) * 1.7778));justify-self:end}
+.body.demo .shot{width:min(100%,calc((100svh - 290px) * 1.7778));justify-self:end}
 .bye{display:grid;justify-items:center;gap:6px}
 .fig.bye-art{width:min(200px,40vw);margin-bottom:6px}
 .ask{font-family:Georgia,serif;font-size:clamp(24px,3vw,36px);color:var(--gold);margin:0}
@@ -157,7 +157,7 @@ body.nofalas .pres{display:none}
 <header class="top">
   <div class="brand"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="17" fill="#173b36" stroke="#f1c87855"/><path d="M16 14h14c14 0 23 8 23 19S44 51 30 51H16V14Zm9 8v21h5c9 0 14-4 14-10s-5-11-14-11h-5Z" fill="#f1c878"/><path d="M12 49 35 12" stroke="#173b36" stroke-width="5"/><path d="m13 47 12-19" stroke="#fff4d7" stroke-width="3" stroke-linecap="round"/></svg><span>Dourado<b>.</b></span></div>
   <div class="sp"></div>
-  <button class="btn eye" id="tf" aria-label="Ocultar falas" title="Ocultar falas (F)"><svg class="op" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="cl" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 3.9M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button>
+  
 </header>
 
 <main class="deck" id="deck">
@@ -178,7 +178,6 @@ body.nofalas .pres{display:none}
       <svg viewBox="0 0 340 260" fill="none"><g stroke="#e8bf78" stroke-width="1.3" stroke-linecap="round"><path d="M80 200V53l99-31 99 31v147l-99 29Z"/><path d="M80 53l99 31 99-31M179 84v145"/><path d="M102 193V81l55 17v111M201 209V98l55-17v112"/><path d="M43 186l137 42 137-42M43 160l37-12m198 0 39 12"/><path d="M102 130l55 17m44 0 55-17"/></g><circle cx="179" cy="125" r="104" stroke="#e8bf78" stroke-dasharray="3 9" opacity=".45"/><circle cx="179" cy="84" r="5" fill="#f6d79b"/><circle cx="278" cy="53" r="4" fill="#f6d79b"/></svg>
     </div>
   </div>
-  <div class="falas"><div class="t"><span>Fala</span><span>~20 s</span></div><p><span class="who A">A</span><span>Bom dia, professor e turma! Eu sou o Adriano, este é o Victor, e vamos apresentar o Dourado, o sistema de reserva de salas de estudo do nosso grupo.</span></p></div>
 </section>
 
 <section class="slide" data-sec="Slides" aria-label="Equipe">
@@ -192,7 +191,6 @@ body.nofalas .pres{display:none}
       <div class="tm rise"><span class="ar">Slides e apresentação</span><b>Adriano e Victor</b><p>Montagem desta apresentação, roteiro das falas e vídeos das telas do sistema.</p><code>apresentação · vídeos da demo</code></div>
     </div>
   </div>
-  <div class="falas"><div class="t"><span>Fala</span><span>~30 s</span></div><p><span class="who A">A</span><span>Nosso grupo tem dez pessoas e a gente se dividiu em cinco duplas. A Liynaa e a Zahara ficaram com o back-end. O Gustavo e o Pedro fizeram o banco de dados. A Luna e a Gabrielly fizeram as telas e o design. A Kauenny e a Laura cuidaram dos testes e da documentação, e eu e o Victor montamos os slides desta apresentação.</span></p></div>
 </section>
 
 <section class="slide" data-sec="Slides" aria-label="Problema e solução">
@@ -207,7 +205,6 @@ body.nofalas .pres{display:none}
       <div class="rise" style="color:var(--mute)"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="#F1C878" stroke-width="2"/><path d="M12 7v10M7 12h10" stroke="#F1C878" stroke-width="2"/></svg>Extras: cadastro de salas, painel, relatórios e documentação da API</div>
     </div>
   </div>
-  <div class="falas"><div class="t"><span>Fala</span><span>~25 s</span></div><p><span class="who A">A</span><span>A ideia é simples: a faculdade tem salas de estudo e precisa saber quem vai usar cada uma e quando. No Dourado dá para reservar uma sala por uma hora, consultar a agenda, cancelar uma reserva e, o mais importante, o sistema não deixa reservar a mesma sala duas vezes no mesmo horário.</span></p></div>
 </section>
 
 <section class="slide" data-sec="Slides" aria-label="Arquitetura">
@@ -246,7 +243,6 @@ body.nofalas .pres{display:none}
       </svg>
     </div>
   </div>
-  <div class="falas"><div class="t"><span>Fala</span><span>~40 s</span></div><p><span class="who B">B</span><span>A arquitetura é cliente-servidor. O front é React com TypeScript, rodando no Vite na porta 5173. Ele chama a API com fetch e recebe JSON. O Vite repassa tudo que começa com /api para a API em Bun, na porta 3000, que valida os dados e conversa com o SQLite. Os tipos ficam num pacote usado pelos dois lados.</span></p></div>
 </section>
 
 <section class="slide" data-sec="Slides" aria-label="Modelo de dados">
@@ -258,7 +254,6 @@ body.nofalas .pres{display:none}
       <div class="tb rise"><h4>reservas <small>status ativa | cancelada</small></h4><ul><li>id <span>INTEGER</span> <em>PK</em></li><li>sala_id <span>INTEGER</span> <em>FK · CASCADE</em></li><li>nome_responsavel <span>TEXT</span></li><li>data <span>TEXT AAAA-MM-DD</span></li><li>hora_inicio <span>INTEGER 0–23</span></li><li>status <span>TEXT</span> · criado_em <span>TEXT</span></li></ul></div>
     </div>
   </div>
-  <div class="falas"><div class="t"><span>Fala</span><span>~30 s</span></div><p><span class="who A">A</span><span>São duas tabelas. Uma sala tem várias reservas. A reserva guarda a sala, o responsável, a data, a hora de início e o status. Não tem hora de fim: a duração de uma hora é implícita. Se uma sala é excluída, as reservas dela vão junto, pelo ON DELETE CASCADE.</span></p></div>
 </section>
 
 <section class="slide" data-sec="Slides" aria-label="Regra principal">
@@ -277,7 +272,6 @@ body.nofalas .pres{display:none}
       <div class="rq pop d4"><div><b>Sala 2 · 10/12 · 14:00</b><small>outra sala no mesmo horário</small></div><span class="st ok">201 Criada</span></div>
     </div>
   </div>
-  <div class="falas"><div class="t"><span>Fala · fim dos slides, perto de 3:00</span><span>~35 s</span></div><p><span class="who B">B</span><span>A regra principal fica no próprio banco: um índice único em sala, data e hora, só para reservas ativas. Se chegar uma segunda reserva igual, o INSERT falha, a API pega esse erro e devolve 409 com a mensagem. Salas diferentes podem ser usadas ao mesmo tempo, e cancelar só muda o status, então o horário fica livre de novo.</span></p></div>
 </section>
 
 <section class="slide" data-sec="Demo" aria-label="Início da demo">
@@ -293,7 +287,6 @@ body.nofalas .pres{display:none}
 <span class="web">[WEB]</span> VITE ready · http://localhost:5173</pre></div>
     </div>
   </div>
-  <div class="falas"><div class="t"><span>Fala</span><span>~10 s</span></div><p><span class="who A">A</span><span>Para rodar, basta um comando: bun run dev, que sobe a API e as telas juntas. Agora vamos mostrar o sistema funcionando, tela por tela.</span></p></div>
 </section>
 
 <section class="slide" data-sec="Demo" aria-label="Demo: Visão geral" data-demo="0"></section>
@@ -311,7 +304,6 @@ body.nofalas .pres{display:none}
       <div class="crew rise"><span>Adriano</span><span>Victor</span><span>Gustavo</span><span>Pedro</span><span>Luna</span><span>Gabrielly</span><span>Kauenny</span><span>Laura</span><span>Liynaa</span><span>Zahara</span></div>
     </div>
   </div>
-  <div class="falas"><div class="t"><span>Fala · total abaixo de 8:00</span><span>~10 s</span></div><p><span class="who B">B</span><span>É isso! Obrigado pela atenção. Estamos prontos para as perguntas.</span></p></div>
 </section>
 
 </main>
@@ -349,10 +341,9 @@ const DEMO = [
 const who = w => `<span class="who ${w}">${w}</span>`;
 document.querySelectorAll('[data-demo]').forEach(sec => {
   const d = DEMO[+sec.dataset.demo];
-  sec.innerHTML = `<div class="head"><div><div class="part">Parte 2 <i>Mostra: <span class="who ${d.w}">${d.w}</span></i></div><h2>${esc(d.t)}</h2></div></div>
+  sec.innerHTML = `<div class="head"><div><div class="part">Parte 2</div><h2>${esc(d.t)}</h2></div></div>
   <div class="body demo"><p class="faz rise">${esc(d.faz)}</p>
-  <div class="shot pop"><div class="bar"><i></i><i></i><i></i><span>${esc(d.url)}</span></div><video src="vid/${d.vid}.mp4" muted loop playsinline preload="metadata" width="1280" height="720"></video></div></div>
-  <div class="falas"><div class="t"><span>${esc(d.note || 'Fala')}</span><span>${d.time}</span></div><p>${who(d.w)}<span>${esc(d.fala)}</span></p></div>`;
+  <div class="shot pop"><div class="bar"><i></i><i></i><i></i><span>${esc(d.url)}</span></div><video src="vid/${d.vid}.mp4" muted loop playsinline preload="metadata" width="1280" height="720"></video></div></div>`;
 });
 
 const deck = document.getElementById('deck');
@@ -380,13 +371,10 @@ setCur(0);
 const h = /^#s(\d+)$/.exec(location.hash);
 if (h) requestAnimationFrame(() => { slides[+h[1] - 1]?.scrollIntoView({inline: 'start', block: 'nearest'}); });
 
-const tf = document.getElementById('tf');
-const toggleFalas = () => { const off = document.body.classList.toggle('nofalas'); tf.setAttribute('aria-label', off ? 'Mostrar falas' : 'Ocultar falas'); tf.title = (off ? 'Mostrar falas' : 'Ocultar falas') + ' (F)'; };
-tf.addEventListener('click', toggleFalas);
 
 
-document.querySelectorAll('.who.A').forEach(el => el.textContent = 'Adriano');
-document.querySelectorAll('.who.B').forEach(el => el.textContent = 'Victor');
+
+
 
 document.addEventListener('keydown', e => {
   if (e.target.closest('input')) return;
@@ -394,7 +382,6 @@ document.addEventListener('keydown', e => {
   else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
   else if (e.key === 'Home') go(0);
   else if (e.key === 'End') go(slides.length - 1);
-  else if (e.key.toLowerCase() === 'f') toggleFalas();
 });
 }
 </script>
