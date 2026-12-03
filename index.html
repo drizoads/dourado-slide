@@ -182,7 +182,7 @@ body.nofalas .pres{display:none}
 </section>
 
 <section class="slide" data-sec="Slides" aria-label="Equipe">
-  <div class="head"><div><div class="part">Parte 1 · Slides <i>equipe e papéis</i></div><h2>10 pessoas, 5 duplas, uma frente cada</h2></div></div>
+  <div class="head"><div><div class="part">Parte 1 · Slides <i>Equipe e papéis</i></div><h2>10 pessoas, 5 duplas, uma frente cada</h2></div></div>
   <div class="body one">
     <div class="team">
       <div class="tm rise"><span class="ar">Back-end e API</span><b>Adriano e Victor</b><p>Servidor Bun, rotas REST, validações dos dados e respostas 400, 404 e 409.</p><code>apps/api/src/index.ts</code></div>
@@ -196,7 +196,7 @@ body.nofalas .pres{display:none}
 </section>
 
 <section class="slide" data-sec="Slides" aria-label="Problema e solução">
-  <div class="head"><div><div class="part">Parte 1 · Slides <i>o problema</i></div><h2>Salas organizadas, nenhum horário em dobro</h2></div></div>
+  <div class="head"><div><div class="part">Parte 1 · Slides <i>O problema</i></div><h2>Salas organizadas, nenhum horário em dobro</h2></div></div>
   <div class="body">
     <p class="lead big rise" style="color:var(--ink)">O Dourado é um sistema para reservar salas de estudo. Você escolhe a sala, o dia e o horário, e a reserva fica registrada. Se a sala já estiver ocupada naquele horário, o sistema não deixa reservar.</p>
     <div class="req">
@@ -211,7 +211,7 @@ body.nofalas .pres{display:none}
 </section>
 
 <section class="slide" data-sec="Slides" aria-label="Arquitetura">
-  <div class="head"><div><div class="part">Parte 1 · Slides <i>arquitetura</i></div><h2>Cliente e servidor falando JSON</h2></div></div>
+  <div class="head"><div><div class="part">Parte 1 · Slides <i>Arquitetura</i></div><h2>Cliente e servidor falando JSON</h2></div></div>
   <div class="body one">
     <div class="fig pop">
       <svg viewBox="0 0 960 330" role="img" aria-label="Navegador com React chama a API em Bun, que consulta o SQLite">
@@ -250,7 +250,7 @@ body.nofalas .pres{display:none}
 </section>
 
 <section class="slide" data-sec="Slides" aria-label="Modelo de dados">
-  <div class="head"><div><div class="part">Parte 1 · Slides <i>banco de dados</i></div><h2>Uma sala, muitas reservas</h2></div></div>
+  <div class="head"><div><div class="part">Parte 1 · Slides <i>Banco de dados</i></div><h2>Uma sala, muitas reservas</h2></div></div>
   <div class="body one">
     <div class="er">
       <div class="tb rise"><h4>salas <small>3 iniciais</small></h4><ul><li>id <span>INTEGER</span> <em>PK</em></li><li>nome <span>TEXT</span> <em>UNIQUE</em></li><li>capacidade <span>INTEGER &gt; 0</span></li></ul></div>
@@ -262,7 +262,7 @@ body.nofalas .pres{display:none}
 </section>
 
 <section class="slide" data-sec="Slides" aria-label="Regra principal">
-  <div class="head"><div><div class="part">Parte 1 · Slides <i>regra de negócio</i></div><h2>Quem barra a duplicidade é o banco</h2></div></div>
+  <div class="head"><div><div class="part">Parte 1 · Slides <i>Regra de negócio</i></div><h2>Quem barra a duplicidade é o banco</h2></div></div>
   <div class="body">
     <div class="code rise"><span class="k">CREATE UNIQUE INDEX</span> idx_reserva_unica_ativa
 <span class="k">ON</span> reservas (sala_id, data, hora_inicio)
@@ -349,7 +349,7 @@ const DEMO = [
 const who = w => `<span class="who ${w}">${w}</span>`;
 document.querySelectorAll('[data-demo]').forEach(sec => {
   const d = DEMO[+sec.dataset.demo];
-  sec.innerHTML = `<div class="head"><div><div class="part">Parte 2 · Demo <i>mostra: <span class="who ${d.w}">${d.w}</span></i></div><h2>${esc(d.t)}</h2></div></div>
+  sec.innerHTML = `<div class="head"><div><div class="part">Parte 2 · Demo <i>Mostra: <span class="who ${d.w}">${d.w}</span></i></div><h2>${esc(d.t)}</h2></div></div>
   <div class="body demo"><p class="faz rise">${esc(d.faz)}</p>
   <div class="shot pop"><div class="bar"><i></i><i></i><i></i><span>${esc(d.url)}</span></div><video src="vid/${d.vid}.mp4" muted loop playsinline preload="metadata" width="1280" height="720"></video></div></div>
   <div class="falas"><div class="t"><span>${esc(d.note || 'Fala')}</span><span>${d.time}</span></div><p>${who(d.w)}<span>${esc(d.fala)}</span></p></div>`;
